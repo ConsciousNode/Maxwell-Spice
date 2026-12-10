@@ -1,0 +1,11 @@
+--- a/index.html	2026-12-10 01:10:35.404068674 -0500
++++ b/index.html	2026-12-10 01:14:37.911551025 -0500
+@@ -2747,7 +2747,7 @@
+     const shouldCancel = opts.shouldCancel || (() => false);
+ 
+     // 1. Grid pitch strictly from design rules (Requirement 1)
+-    const pitchUm = Math.max(100, Math.round(board.rules.widthUm + board.rules.clearanceUm));
++    const pitchUm = Math.max(100, Math.ceil(board.rules.widthUm + board.rules.clearanceUm));
+     const minX = board.bounds.minX, minY = board.bounds.minY;
+     const nx = Math.max(8, Math.ceil((board.bounds.maxX - minX) / pitchUm) + 2);
+     const ny = Math.max(8, Math.ceil((board.bounds.maxY - minY) / pitchUm) + 2);
