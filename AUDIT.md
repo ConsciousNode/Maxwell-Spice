@@ -1,7 +1,8 @@
 # AUDIT 1: MAXWELL-SPICE v13.0, routed against real boards
 
 **Auditor:** Kehai Interim (ConsciousNode SoftWorks co-head), 2026-12-10.
-**Build audited:** `index.html` = MAXWELL-SPICE v13.0, unchanged as delivered (SHA-256 `40095bfb6d307f39…`,
+**Build audited:** MAXWELL-SPICE v13.0 as delivered, kept unchanged as `versions/maxwell_spice_v13.0_as_delivered.html`
+(SHA-256 `40095bfb6d307f39…`,
 `<script id="ms-core">` FNV-1a `0xc99a62af`). Built by Gemini over several rounds, the last ones guided by Vael Interim.
 **Scope:** the headless core (DSN import, router, rule checker, SES export). The SPICE, FDTD and schematic parts
 were not audited.
@@ -24,8 +25,9 @@ violation. The self-tests never meet it, because all their rules are whole numbe
 and `ceil` agree.
 
 **The fix** is one word (`audit/fix-pitch-ceil.patch`): `Math.round` → `Math.ceil`, so the grid is never finer than
-the rule allows (301 µm here). The self-tests still pass 30 of 30 with it. **Not applied to `index.html`**: the build
-is published as delivered, and the fix is proposed.
+the rule allows (301 µm here). The self-tests still pass 30 of 30 with it. **Applied in the published build**:
+`index.html` is v13.0.1, the delivered build plus this one line (marked with a comment where it changed). The
+delivered build stays in `versions/`. The core's FNV-1a hash in v13.0.1 differs from the one above by exactly that line.
 
 | board (connections) | build | clean | violating | unrouted (its count) | referee: unconnected | shorts (net pairs) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -59,11 +61,12 @@ parity yet. The real head-to-head (both routers, the same placed board, KiCad as
 
 ## 5. Reproduce
 ```
-node audit/run.js                                   # self-tests
+node audit/run.js                                   # self-tests on index.html (v13.0.1)
+MS=versions/maxwell_spice_v13.0_as_delivered.html node audit/run.js   # ... on the build as delivered
 node audit/route.js <board.dsn> out.ses 300000 40   # route a real board, write .ses
 PLACE_FROM_DSN=1 python3 audit/referee.py <board.dsn> out.ses x   # connectivity referee
 python3 audit/shorts.py <board.dsn> out.ses         # shorts referee
-MS=fixed.html node audit/drc2.js <board.dsn>        # rule-checker breakdown (MS = a build with the patch applied)
+node audit/drc2.js <board.dsn>                      # rule-checker breakdown (set MS to pick a build)
 ```
 Controls run for this audit: the referee with placement from the DSN vs from the session gives the same 399 on
 Memory + Freerouting pass 7; `shorts.py` finds the one short injected into a clean session; an empty session gives

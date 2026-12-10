@@ -27,14 +27,14 @@ reach for.
 In short: its 30 self-tests pass (and they're able to fail), its counts match the referees, and one rounding error
 in the routing grid (`Math.round` where `Math.ceil` belongs) turns most of its routes on real KiCad boards into
 0.1 µm clearance violations. With the one-word fix, the Registers card goes from 55 to 187 clean connections out of
-201, and the Video card from 82 to 827 out of 1,085. The fix is in `audit/fix-pitch-ceil.patch` and is **not**
-applied to the published build.
+201, and the Video card from 82 to 827 out of 1,085. The published build (`index.html`, **v13.0.1**) carries that fix,
+marked in the code; the build as delivered is kept in `versions/` for honesty.
 
 ## Files
 | file | what |
 | --- | --- |
-| `index.html` | v13.0, the current build, as delivered |
-| `versions/` | earlier builds: v8.0, v11.0 |
+| `index.html` | v13.0.1: v13.0 plus the audit's one-line fix |
+| `versions/` | v13.0 as delivered, and earlier builds v8.0, v11.0 |
 | `AUDIT.md`, `audit/` | the audit and every script needed to rerun it |
 
 ## Run it

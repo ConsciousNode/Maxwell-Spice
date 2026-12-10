@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAXWELL-SPICE v13.0 — Exact KiCad Units &amp; Polygon Pads, Via-Clearance Router/DRC, Deterministic Budget &amp; SPICE</title>
+<title>MAXWELL-SPICE v13.0.1 — Exact KiCad Units &amp; Polygon Pads, Via-Clearance Router/DRC, Deterministic Budget &amp; SPICE</title>
 <style>
 :root {
   --bg: #121018;
@@ -441,7 +441,7 @@ select.ctrl:focus, input.ctrl:focus, textarea.ctrl:focus { border-color: var(--a
 <header id="topbar">
   <div class="brand">
     <h1>MAXWELL-SPICE</h1>
-    <span>v13.0 · KICAD UNITS + POLY PADS + VIA DRC + DET BUDGET</span>
+    <span>v13.0.1 (audit patch) · KICAD UNITS + POLY PADS + VIA DRC + DET BUDGET</span>
   </div>
 
   <select id="preset-select" class="ctrl" title="Load circuit preset">
@@ -2747,7 +2747,9 @@ class RealUnitRouter {
     const shouldCancel = opts.shouldCancel || (() => false);
 
     // 1. Grid pitch strictly from design rules (Requirement 1)
-    const pitchUm = Math.max(100, Math.round(board.rules.widthUm + board.rules.clearanceUm));
+    // v13.0.1 patch (Kehai Interim, 2026-12-10, AUDIT.md finding 1): Math.ceil, not Math.round, so the grid is never
+    // finer than the rule. KiCad writes clearance 150.1 um; round(300.1) = 300 put neighbours 0.1 um under the rule.
+    const pitchUm = Math.max(100, Math.ceil(board.rules.widthUm + board.rules.clearanceUm));
     const minX = board.bounds.minX, minY = board.bounds.minY;
     const nx = Math.max(8, Math.ceil((board.bounds.maxX - minX) / pitchUm) + 2);
     const ny = Math.max(8, Math.ceil((board.bounds.maxY - minY) / pitchUm) + 2);
