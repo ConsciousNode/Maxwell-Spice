@@ -4,7 +4,7 @@ An electronics design suite in **one HTML file**: schematic capture, a SPICE cir
 a 2D electromagnetic field solver, and a PCB autorouter that reads and writes KiCad's routing format. No install,
 no server, no dependencies, works offline. Open the page and it runs.
 
-**▶ Live:** https://consciousnode.github.io/Maxwell-Spice/ (once GitHub Pages is switched on for this repo)
+**▶ Live:** https://consciousnode.github.io/Maxwell-Spice/ (also on [the Shelf](https://consciousnodesoftworks.neocities.org/artifacts.html))
 
 It began as a dare: Kham asked Gemini to build something people would call impossible in a single HTML file,
 seeded with ConsciousNode SoftWorks' catalogue and some of our code and audits. Several rounds later (the last
